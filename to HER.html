@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Khrissy 💖</title>
+  <style>
+    body {
+      background: linear-gradient(#ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 80px;
+      color: #8b004f;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 38px;
+    }
+
+    p {
+      font-size: 22px;
+      margin: 20px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 25px;
+      margin: 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #ff3366;
+      color: white;
+    }
+
+    #no {
+      background-color: white;
+      position: absolute;
+    }
+
+    #music {
+      background-color: #1DB954;
+      color: white;
+      margin-top: 30px;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💖 Khrissy 💖</h1>
+
+  <p>
+    Theodore Janes Gray Khrissy,  
+    <br><br>
+    J’ai fait ce petit site juste pour toi…  
+    <br>
+    parce que tu fais battre mon cœur un peu plus fort.
+    <br><br>
+    Est-ce que tu accepterais  
+    <br>
+    d’être ma Valentine ? 💌  
+    <br><br>
+    — <strong>Rossiny</strong>
+  </p>
+
+  <button id="yes" onclick="yesClick()">Oui 😍</button>
+  <button id="no" onmouseover="moveNo()">Non 🙃</button>
+
+  <br><br>
+
+  <a href="https://open.spotify.com/search/Finally%20Over%20It%20Summer%20Walker" target="_blank">
+    <button id="music">🎵 Écouter la musique</button>
+  </a>
+
+  <script>
+    function moveNo() {
+      const no = document.getElementById("no");
+      no.style.left = Math.random() * 80 + "vw";
+      no.style.top = Math.random() * 80 + "vh";
+    }
+
+    function yesClick() {
+      document.body.innerHTML = `
+        <h1>💘 Merci Khrissy 💘</h1>
+        <p>
+          Tu viens de rendre cette Saint-Valentin
+          inoubliable 🥰  
+          <br><br>
+          J’espère partager plein de sourires
+          et de beaux moments avec toi.
+          <br><br>
+          — Rossiny 💖
+        </p>
+      `;
+    }
+
+    // Cœurs qui tombent
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
